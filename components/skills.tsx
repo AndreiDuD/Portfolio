@@ -1,52 +1,32 @@
 "use client";
 
-import React from "react";
-import SectionHeading from "./section-heading";
 import { skillsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
-
-const fadeInAnimationVariants = {
-  initial: {
-    opacity: 0,
-    y: 100,
-  },
-  animate: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.05 * index,
-    },
-  }),
-};
+import Section from "./section-heading";
+import Tick from "./tick";
 
 export default function Skills() {
-  const { ref } = useSectionInView("Skills");
+  const { ref } = useSectionInView("Skills", 0.5);
 
   return (
-    <section
-      id="skills"
-      ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
-    >
-      <SectionHeading>My skills</SectionHeading>
-      <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-800">
-        {skillsData.map((skill, index) => (
-          <motion.li
-            className="bg-white borderBlack rounded-xl px-5 py-3 dark:bg-white/10 dark:text-white/80"
-            key={index}
-            variants={fadeInAnimationVariants}
-            initial="initial"
-            whileInView="animate"
-            viewport={{
-              once: true,
-            }}
-            custom={index}
-          >
-            {skill}
-          </motion.li>
+    <Section id="skills" title="Skills" sectionRef={ref}>
+      <dl className="divide-y divide-line [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+        {skillsData.map(({ group, items }) => (
+          <div key={group} className="grid gap-3 py-5 sm:grid-cols-[160px_1fr]">
+            <dt className="text-sm text-muted">{group}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-6 gap-y-3">
+                {items.map((skill) => (
+                  <li key={skill} className="flex items-center gap-2">
+                    <Tick />
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </ul>
-    </section>
+      </dl>
+    </Section>
   );
 }

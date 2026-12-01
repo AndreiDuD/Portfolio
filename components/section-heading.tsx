@@ -1,13 +1,22 @@
 import React from "react";
 
-type SectionHeadingProps = {
+type SectionProps = {
+  id: string;
+  title: string;
+  sectionRef: (node?: Element | null) => void;
   children: React.ReactNode;
 };
 
-export default function SectionHeading({ children }: SectionHeadingProps) {
+// Ledger layout shared by every section: title in a left column, content on the right.
+export default function Section({ id, title, sectionRef, children }: SectionProps) {
   return (
-    <h2 className="text-3xl font-medium capitalize mb-8 text-center">
-      {children}
-    </h2>
+    <section
+      id={id}
+      ref={sectionRef}
+      className="grid scroll-mt-16 gap-6 border-t border-line py-20 md:grid-cols-[200px_1fr] md:gap-12 md:py-24"
+    >
+      <h2 className="text-xl font-medium">{title}</h2>
+      <div>{children}</div>
+    </section>
   );
 }

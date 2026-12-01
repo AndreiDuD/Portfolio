@@ -2,160 +2,89 @@
 
 import profile from "@/app/profile.webp";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import { contact } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion, useAnimation } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
-import { BsArrowRight } from "react-icons/bs";
-import { HiDownload } from "react-icons/hi";
-import { useInView } from "react-intersection-observer";
-import { GithubIcon, LinkedinIcon } from "./icons";
+import { LuArrowRight, LuDownload, LuGithub, LuLinkedin } from "react-icons/lu";
+import Tick from "./tick";
+
+const facts = [
+  "Based in Bucharest, Romania",
+  "IS auditor since 2022",
+  "BSc Computer Science, Middlesex University",
+  "Open to full-time developer roles",
+];
 
 export default function Intro() {
-  const controls = useAnimation();
-  const [reference, inView] = useInView({
-    triggerOnce: false,
-    threshold: 0.5,
-  });
-
-  const { ref } = useSectionInView("Home", 0.2);
+  const { ref } = useSectionInView("Home", 0.4);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-  const itemVariants = {
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { type: "tween", duration: 0.2 },
-    },
-    hidden: { opacity: 0, scale: 0 },
-  };
-  const contactVariants = {
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { delay: 0.1 },
-    },
-    hidden: { opacity: 0, y: 100 },
-  };
-  const spanVariants = {
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 125,
-        delay: 0.1,
-        duration: 0.7,
-      },
-    },
-    hidden: { opacity: 0, scale: 0 },
-  };
-  useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    } else {
-      controls.start("hidden");
-    }
-  }, [controls, inView]);
 
   return (
     <section
       ref={ref}
       id="home"
-      className="z-10 mb-28 max-w-[50rem] scroll-mt-[100rem] text-center sm:mb-0"
+      className="grid scroll-mt-16 items-center gap-12 py-12 md:min-h-[min(calc(100svh-4rem),760px)] md:py-16 md:grid-cols-[1fr_340px] md:gap-16"
     >
-      <div className="flex items-center justify-center">
-        <div className="relative">
-          <motion.div
-            ref={reference}
-            animate={controls}
-            initial="hidden"
-            variants={itemVariants}
-          >
-            <Image
-              src={profile}
-              alt="profile image"
-              width="192"
-              height="192"
-              quality="95"
-              priority={true}
-              className="h-24 w-24 rounded-full border-[0.35rem] border-[#97ab99] object-cover shadow-xl"
-            />
-          </motion.div>
+      <div className="rise">
+        <h1 className="text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[56px] sm:tracking-[-0.03em]">
+          IS auditor who builds web apps with React and Next.js
+        </h1>
+        <p className="mt-6 max-w-[36rem] text-lg leading-[30px] text-fg2">
+          I&apos;m Andrei. I review IT systems and security controls for a
+          living and build sites and apps in my own time. I&apos;m looking for
+          a full-time role as a software developer.
+        </p>
 
-          <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
-            ref={reference}
-            animate={controls}
-            initial="hidden"
-            variants={spanVariants}
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Link
+            href="#contact"
+            className="group inline-flex h-12 items-center gap-2 rounded-lg bg-fg px-5 font-medium text-bg transition-[transform,opacity] hover:opacity-90 active:scale-[0.98]"
+            onClick={() => {
+              setActiveSection("Contact");
+              setTimeOfLastClick(Date.now());
+            }}
           >
-            👋
-          </motion.span>
+            Get in touch
+            <LuArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href="/CV.pdf"
+            download
+            className="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-card px-5 font-medium transition-[background-color,transform] hover:bg-raised active:scale-[0.98]"
+          >
+            Download CV
+            <LuDownload size={16} className="text-fg2" />
+          </a>
+        </div>
+
+        <div className="mt-8 flex gap-6 text-sm text-fg2">
+          <a href={contact.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-fg">
+            <LuGithub size={16} /> GitHub
+          </a>
+          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-fg">
+            <LuLinkedin size={16} /> LinkedIn
+          </a>
         </div>
       </div>
 
-      <motion.h1
-        className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
-        ref={reference}
-        animate={controls}
-        initial="hidden"
-        variants={itemVariants}
-      >
-        <span className="font-bold">Hello, I'm Andrei.</span> I'm working
-        towards expanding my{" "}
-        <span className="font-bold">developer knowledge </span>currently
-        I'm a full time IS Auditor with a passion for building{" "}
-        <span className="italic">sites & apps</span> using{" "}
-        <span className="underline">Next.js</span>.
-      </motion.h1>
-
-      <motion.div
-        className="flex flex-col items-center justify-center gap-2 px-4 text-lg font-medium sm:flex-row"
-        ref={reference}
-        animate={controls}
-        initial="hidden"
-        variants={contactVariants}
-      >
-        <Link
-          href="#contact"
-          className="group flex items-center gap-2 rounded-full border border-black/10 bg-gray-900 px-7 py-3 text-white outline-none transition hover:scale-110 hover:bg-gray-950 focus:scale-110 active:scale-105"
-          onClick={() => {
-            setActiveSection("Contact");
-            setTimeOfLastClick(Date.now());
-          }}
-        >
-          Contact me here{" "}
-          <BsArrowRight className="opacity-70 transition group-hover:translate-x-1" />
-        </Link>
-
-        <a
-          className="group flex cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white px-7 py-3 outline-none transition hover:scale-110 focus:scale-110 active:scale-105 dark:bg-white/10"
-          href="/CV.pdf"
-          download
-        >
-          Download CV{" "}
-          <HiDownload className="opacity-60 transition group-hover:translate-y-1" />
-        </a>
-
-        <div className="flex gap-2">
-          <a
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white p-4 text-gray-700 transition hover:scale-[1.15] hover:text-gray-950 focus:scale-[1.15] active:scale-105 dark:bg-white/10 dark:text-white/60"
-            href="https://linkedin.com/in/andrei-dud"
-            target="_blank"
-          >
-            <LinkedinIcon className="w-4" />
-          </a>
-
-          <a
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white p-4 text-[1.35rem] text-gray-700 transition hover:scale-[1.15] hover:text-gray-950 focus:scale-[1.15] active:scale-105 dark:bg-white/10 dark:text-white/60"
-            href="https://github.com/AndreiDuD"
-            target="_blank"
-          >
-            <GithubIcon className="w-4" />
-          </a>
-        </div>
-      </motion.div>
+      <figure className="rise rounded-2xl border border-line bg-card p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)] [animation-delay:60ms]">
+        <Image
+          src={profile}
+          alt="Portrait of Andrei"
+          priority
+          sizes="340px"
+          className="aspect-[4/3] w-full rounded-lg object-cover object-[50%_20%] md:aspect-[6/5]"
+        />
+        <ul className="space-y-3 px-2 pb-2 pt-5 text-sm">
+          {facts.map((fact) => (
+            <li key={fact} className="flex items-center gap-3">
+              <Tick />
+              {fact}
+            </li>
+          ))}
+        </ul>
+      </figure>
     </section>
   );
 }

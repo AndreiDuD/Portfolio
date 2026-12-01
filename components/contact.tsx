@@ -1,69 +1,36 @@
 "use client";
 
+import { contact } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
-import SectionHeading from "./section-heading";
+import { LuGithub, LuLinkedin, LuMail } from "react-icons/lu";
+import Section from "./section-heading";
+
+const linkClass =
+  "inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-card px-4 transition-colors hover:bg-raised";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
 
   return (
-    <motion.section
-      id="contact"
-      ref={ref}
-      className="mb-20 sm:mb-28 w-[min(100%,38rem)] text-center"
-      initial={{
-        opacity: 0,
-      }}
-      whileInView={{
-        opacity: 1,
-      }}
-      transition={{
-        duration: 1,
-      }}
-      viewport={{
-        once: true,
-      }}
-    >
-      <SectionHeading>Contact me</SectionHeading>
-
-      <p className="text-gray-700 -mt-6 dark:text-white/80">
-        Please contact me directly at{" "}
-        <a className="underline" href="mailto:andrei.dev.email@gmail.com">
-        andrei.dev.email@gmail.com.
-        </a>{" "}
+    <Section id="contact" title="Contact" sectionRef={ref}>
+      <p className="max-w-[32rem] text-2xl leading-9">
+        Hiring a developer, or want to talk about a project? Email me and
+        I&apos;ll get back to you.
       </p>
-
-      {/* <form
-        className="mt-10 flex flex-col dark:text-black"
-        action={async (formData) => {
-          const { data, error } = await sendEmail(formData);
-
-          if (error) {
-            toast.error(error);
-            return;
-          }
-
-          toast.success("Email sent successfully!");
-        }}
-      >
-        <input
-          className="h-14 px-4 rounded-lg borderBlack dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-          name="senderEmail"
-          type="email"
-          required
-          maxLength={500}
-          placeholder="Your email"
-        />
-        <textarea
-          className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
-          name="message"
-          placeholder="Your message"
-          required
-          maxLength={5000}
-        />
-        <SubmitBtn />
-      </form> */}
-    </motion.section>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${contact.email}`} className={linkClass}>
+          <LuMail size={16} className="text-fg2" />
+          {contact.email}
+        </a>
+        <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <LuLinkedin size={16} className="text-fg2" />
+          LinkedIn
+        </a>
+        <a href={contact.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <LuGithub size={16} className="text-fg2" />
+          GitHub
+        </a>
+      </div>
+    </Section>
   );
 }

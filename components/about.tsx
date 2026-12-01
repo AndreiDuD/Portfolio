@@ -1,47 +1,27 @@
 "use client";
 
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
-import SectionHeading from "./section-heading";
+import Section from "./section-heading";
 
 export default function About() {
   const { ref } = useSectionInView("About");
 
   return (
-    <motion.section
-      ref={ref}
-      className="mb-28 max-w-[45rem] text-center leading-8 sm:mb-40 scroll-mt-28"
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.175 }}
-      id="about"
-    >
-      <SectionHeading>About me</SectionHeading>
-      <p className="mb-3">
-          After graduating with a degree in{" "}
-          <span className="font-medium">Computer Science</span>, I decided to
-          pursue my passion for programming. I enrolled in several courses to
-          become a <span className="font-medium">full-stack web developer</span>
-          . <span className="italic">My favorite part of programming</span> is
-          the problem-solving aspect. I <span className="underline">love</span>{" "}
-          the feeling of finally figuring out a solution to a problem. My core
-          stack is{" "}
-          <span className="font-medium">
-            React, Next.js, Node.js, and MongoDB
-          </span>
-          . I am also familiar with TypeScript and Prisma. I am always looking
-          to learn new technologies. I am currently looking for a{" "}
-          <span className="font-medium">full-time position</span> as a software
-          developer.
-        </p>
-
-
+    <Section id="about" title="About" sectionRef={ref}>
+      <div className="max-w-[38rem] space-y-4 text-base leading-7 text-fg2">
         <p>
-          <span className="italic">When I'm not coding</span>, I enjoy working out or playing volleyball. I also enjoy{" "}
-          <span className="font-medium">learning new things</span>. I am
-          currently learning about{" "}
-          <span className="font-medium">psychology and history</span>.
+          After my <span className="text-fg">Computer Science</span> degree I
+          took several courses to become a full-stack web developer. The part I
+          enjoy most is problem-solving, the moment a stubborn problem finally
+          gives. My core stack is{" "}
+          <span className="text-fg">React, Next.js, Node.js and MongoDB</span>,
+          and I also work with TypeScript and Prisma.
         </p>
-    </motion.section>
+        <p>
+          Outside of code I work out, play volleyball and read about psychology
+          and history.
+        </p>
+      </div>
+    </Section>
   );
 }
