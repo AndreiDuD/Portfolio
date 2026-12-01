@@ -12,7 +12,7 @@ import Tick from "./tick";
 const facts = [
   "Based in Bucharest, Romania",
   "IS auditor since 2022",
-  "BSc Computer Science, Middlesex University",
+  "Computer Science graduate, Middlesex University",
   "Open to full-time developer roles",
 ];
 
