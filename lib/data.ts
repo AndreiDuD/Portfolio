@@ -1,4 +1,3 @@
-import blogImg from "@/public/blog.png";
 import hivetechImg from "@/public/hivetech.png";
 
 export const links = [
@@ -19,7 +18,7 @@ export const contact = {
 export const experiencesData = [
   {
     title: "IS Auditor",
-    location: "Bucharest, RO",
+    location: "Bucharest office, working from Arad, RO",
     date: "2022 – now",
     description:
       "I assess the IT infrastructure and security systems of client organisations. Through audits, risk assessments and compliance checks I find vulnerabilities and weak controls, then recommend how to fix them so their data stays protected.",
@@ -48,14 +47,6 @@ export const projectsData = [
     tags: ["React", "Vite", "Tailwind CSS", "Auth0", "Three.js"],
     imageUrl: hivetechImg,
     projectLink: "https://hivetech-sample.vercel.app/",
-  },
-  {
-    title: "Blog",
-    description: "A blog where I write up the things I've learned along the way.",
-    tags: ["Hugo", "Go", "HTML", "CSS", "JavaScript"],
-    imageUrl: blogImg,
-    // shortcut: no public URL yet, add it here and the card links automatically
-    projectLink: null,
   },
 ] as const;
 

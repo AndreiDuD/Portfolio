@@ -6,14 +6,14 @@ import { contact } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowRight, LuDownload, LuGithub, LuLinkedin } from "react-icons/lu";
+import { LuArrowRight, LuGithub, LuLinkedin } from "react-icons/lu";
 import Tick from "./tick";
 
 const facts = [
-  "Based in Bucharest, Romania",
+  "Based in Arad, Romania",
   "IS auditor since 2022",
   "Computer Science graduate, Middlesex University",
-  "Open to full-time developer roles",
+  "Side projects in React and Next.js",
 ];
 
 export default function Intro() {
@@ -28,12 +28,13 @@ export default function Intro() {
     >
       <div className="rise">
         <h1 className="text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[56px] sm:tracking-[-0.03em]">
-          IS auditor who builds web apps with React and Next.js
+          IS auditor by day, building web apps on the side
         </h1>
         <p className="mt-6 max-w-[36rem] text-lg leading-[30px] text-fg2">
-          I&apos;m Andrei. I review IT systems and security controls for a
-          living and build sites and apps in my own time. I&apos;m looking for
-          a full-time role as a software developer.
+          I&apos;m Andrei, an IS auditor based in Arad. My work is reviewing
+          IT systems and security controls. In my spare time I build sites and
+          apps with React, Next.js and Node.js, because making things work is
+          what I enjoy most.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -48,14 +49,16 @@ export default function Intro() {
             Get in touch
             <LuArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
-          <a
-            href="/CV.pdf"
-            download
-            className="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-card px-5 font-medium transition-[background-color,transform] hover:bg-raised active:scale-[0.98]"
+          <Link
+            href="#projects"
+            className="inline-flex h-12 items-center rounded-lg border border-line bg-card px-5 font-medium transition-[background-color,transform] hover:bg-raised active:scale-[0.98]"
+            onClick={() => {
+              setActiveSection("Projects");
+              setTimeOfLastClick(Date.now());
+            }}
           >
-            Download CV
-            <LuDownload size={16} className="text-fg2" />
-          </a>
+            See projects
+          </Link>
         </div>
 
         <div className="mt-8 flex gap-6 text-sm text-fg2">

@@ -20,7 +20,7 @@ const mono = IBM_Plex_Mono({
 export const metadata = {
   title: "Andrei · IS auditor and web developer",
   description:
-    "Andrei is an IS auditor in Bucharest who builds web apps with React and Next.js.",
+    "Andrei is an IS auditor in Arad, Romania, who builds web apps with React and Next.js in his spare time.",
 };
 
 // Applies the saved or system theme before paint, so dark mode doesn't flash light first.

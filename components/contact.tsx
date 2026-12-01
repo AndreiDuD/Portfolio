@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <Section id="contact" title="Contact" sectionRef={ref}>
       <p className="max-w-[32rem] text-2xl leading-9">
-        Hiring a developer, or want to talk about a project? Email me and
+        Want to talk about a project, or just say hello? Email me and
         I&apos;ll get back to you.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">

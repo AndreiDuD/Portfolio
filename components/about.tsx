@@ -11,9 +11,10 @@ export default function About() {
       <div className="max-w-[38rem] space-y-4 text-base leading-7 text-fg2">
         <p>
           After my <span className="text-fg">Computer Science</span> degree I
-          took several courses to become a full-stack web developer. The part I
-          enjoy most is problem-solving, the moment a stubborn problem finally
-          gives. My core stack is{" "}
+          took several courses in full-stack web development, and building
+          things has been my favourite way to spend free time ever since. The
+          part I enjoy most is problem-solving, the moment a stubborn problem
+          finally gives. My core stack is{" "}
           <span className="text-fg">React, Next.js, Node.js and MongoDB</span>,
           and I also work with TypeScript and Prisma.
         </p>

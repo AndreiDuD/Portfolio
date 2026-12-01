@@ -10,7 +10,7 @@ export default function Projects() {
 
   return (
     <Section id="projects" title="Projects" sectionRef={ref}>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6">
         {projectsData.map((project) => (
           <Project key={project.title} {...project} />
         ))}
